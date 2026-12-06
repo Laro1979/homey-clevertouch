@@ -1,0 +1,22 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Boost remaining",
+    "da": "Boost resterende"
+  },
+  "desc": {
+    "en": "Remaining boost time in minutes (0 = none). Same countdown as Boost · days/hours/minutes.",
+    "da": "Resterende boost i minutter (0 = ingen). Samme nedtælling som Boost · dage/timer/minutter."
+  },
+  "units": {
+    "en": "min",
+    "da": "min"
+  },
+  "decimals": 0,
+  "min": 0,
+  "max": 63359,
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor"
+}

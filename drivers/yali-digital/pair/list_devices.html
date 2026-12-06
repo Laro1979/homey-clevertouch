@@ -1,0 +1,120 @@
+<div class="homey-form">
+    <h1 class="homey-title" data-i18n="pair.list_devices">Found Devices</h1>
+    
+    <div id="devices-list">
+        <!-- Devices will be inserted here -->
+    </div>
+
+    <button id="search-button" class="homey-button-primary" onclick="searchDevices()">
+        Search Again
+    </button>
+</div>
+
+<template id="device-template">
+    <div class="device-item homey-form-group">
+        <div class="device-info">
+            <h3 class="device-name"></h3>
+            <p class="device-details"></p>
+        </div>
+        <button class="homey-button-primary add-device" onclick="addDevice(this)">Add</button>
+    </div>
+</template>
+
+<style>
+    .device-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        margin: 0.5rem 0;
+        border: 1px solid #eee;
+        border-radius: 8px;
+    }
+    .device-info {
+        flex: 1;
+    }
+    .device-name {
+        margin: 0;
+        font-size: 1.1em;
+    }
+    .device-details {
+        margin: 0.5rem 0 0;
+        color: #666;
+    }
+</style>
+
+<script>
+    Homey.emit('log', 'List devices template loaded');
+    
+    async function searchDevices() {
+        const button = document.getElementById('search-button');
+        button.disabled = true;
+        button.textContent = 'Searching...';
+        
+        try {
+            const devices = await Homey.emit('list_devices');
+            Homey.emit('log', 'Found devices:', devices);
+            
+            const container = document.getElementById('devices-list');
+            container.innerHTML = '';
+            
+            if (!devices || devices.length === 0) {
+                container.innerHTML = '<p>No devices found. Please try again.</p>';
+                return;
+            }
+            
+            const template = document.getElementById('device-template');
+            
+            devices.forEach(device => {
+                const clone = template.content.cloneNode(true);
+                const item = clone.querySelector('.device-item');
+                
+                item.dataset.deviceId = device.data.id;
+                item.dataset.deviceData = JSON.stringify(device);
+                
+                const name = clone.querySelector('.device-name');
+                name.textContent = device.name;
+                
+                const details = clone.querySelector('.device-details');
+                const temp = device.store.initialValues.measure_temperature;
+                details.textContent = `Temperature: ${temp !== undefined ? temp.toFixed(1) : 'Unknown'}°C`;
+                
+                container.appendChild(clone);
+            });
+        } catch (error) {
+            Homey.emit('log', 'Error listing devices:', error);
+            Homey.alert(error.message || 'Failed to list devices. Please try again.');
+        } finally {
+            button.disabled = false;
+            button.textContent = 'Search Again';
+        }
+    }
+    
+    async function addDevice(button) {
+        const item = button.closest('.device-item');
+        const deviceData = JSON.parse(item.dataset.deviceData);
+        
+        button.disabled = true;
+        button.textContent = 'Adding...';
+        
+        try {
+            // Use the built-in Homey pairing system
+            await Homey.createDevice(deviceData);
+            item.remove();
+            
+            // If no more devices, go back to start
+            const container = document.getElementById('devices-list');
+            if (!container.children.length) {
+                Homey.showView('start');
+            }
+        } catch (error) {
+            Homey.emit('log', 'Error adding device:', error);
+            Homey.alert(error.message || 'Failed to add device. Please try again.');
+            button.disabled = false;
+            button.textContent = 'Add';
+        }
+    }
+    
+    // Initial device search
+    searchDevices();
+</script> 

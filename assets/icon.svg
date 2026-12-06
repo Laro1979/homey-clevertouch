@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
+  <!-- CleverTouch E3-styreboks: kabinet, skærm med varme, tre knapper -->
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="160" y="100" width="640" height="760" rx="96" stroke-width="48"/>
+    <rect x="262" y="206" width="436" height="314" rx="40" stroke-width="40"/>
+    <path d="M384 282c-34 38 34 74 0 114s34 74 0 74M480 282c-34 38 34 74 0 114s34 74 0 74M576 282c-34 38 34 74 0 114s34 74 0 74" stroke-width="36"/>
+    <circle cx="334" cy="682" r="52" stroke-width="40"/>
+    <circle cx="480" cy="682" r="52" stroke-width="40"/>
+    <circle cx="626" cy="682" r="52" stroke-width="40"/>
+  </g>
+</svg>

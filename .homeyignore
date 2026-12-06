@@ -1,0 +1,26 @@
+node_modules/
+.homeybuild/
+
+# Lokale test-/debug scripts (skal ikke i App Store-pakken)
+test*.js
+test/
+scripts/
+
+# Typiske lokale filer
+.DS_Store
+Thumbs.db
+.claude/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Projektdokumentation (README.txt / README.da.txt skal blive i pakken)
+*.md
+
+# Original-fotos til App Store-billeder (A8) – må aldrig committes eller pakkes
+Fotos/
+fotos-original/
+
+# Offentlige filer og eksport-script (A8) – ikke en del af app-pakken
+public/
+.public-export-deny

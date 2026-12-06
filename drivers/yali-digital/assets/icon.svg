@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960">
+  <!-- Yali Digital panelradiator set lidt fra højre: front, side, display og varme -->
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 380 L700 330 L700 840 L90 790 Z" stroke-width="44"/>
+    <path d="M700 330 L820 362 L820 808 L700 840" stroke-width="44"/>
+    <path d="M168 470 L470 446M168 585 L470 572M168 700 L470 698" stroke-width="32"/>
+    <rect x="540" y="430" width="96" height="60" rx="14" stroke-width="30"/>
+    <path d="M300 90c-30 34 30 66 0 100s30 66 0 66M440 80c-30 34 30 66 0 100s30 66 0 66M580 70c-30 34 30 66 0 100s30 66 0 66" stroke-width="36"/>
+  </g>
+</svg>

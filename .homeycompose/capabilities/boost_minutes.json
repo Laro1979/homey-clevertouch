@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Boost · minutes",
+    "da": "Boost · minutter"
+  },
+  "desc": {
+    "en": "Boost duration or remaining time — minutes (0–59).",
+    "da": "Boost-varighed eller resttid — minutter (0–59)."
+  },
+  "units": {
+    "en": "min",
+    "da": "min"
+  },
+  "decimals": 0,
+  "min": 0,
+  "max": 59,
+  "step": 1,
+  "getable": true,
+  "setable": true,
+  "uiComponent": "slider",
+  "insights": false
+}

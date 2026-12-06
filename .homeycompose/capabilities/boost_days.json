@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Boost · days",
+    "da": "Boost · dage"
+  },
+  "desc": {
+    "en": "Boost duration or remaining time — days (same as web/CleverTouch when boost is active).",
+    "da": "Boost-varighed eller resttid — dage (som web/CleverTouch når boost kører)."
+  },
+  "units": {
+    "en": "d",
+    "da": "d"
+  },
+  "decimals": 0,
+  "min": 0,
+  "max": 43,
+  "step": 1,
+  "getable": true,
+  "setable": true,
+  "uiComponent": "slider",
+  "insights": false
+}

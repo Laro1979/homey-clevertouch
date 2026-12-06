@@ -1,0 +1,78 @@
+<div class="homey-form">
+    <fieldset class="homey-form-group">
+        <legend class="homey-form-group-title">Device Settings</legend>
+        
+        <div class="homey-form-group">
+            <label class="homey-form-label" for="device_name">Device Name</label>
+            <input class="homey-form-input" id="device_name" type="text" value="" />
+        </div>
+        
+        <div class="homey-form-group">
+            <label class="homey-form-label" for="update_interval">Update Interval</label>
+            <select class="homey-form-input" id="update_interval">
+                <option value="60">Every minute</option>
+                <option value="300">Every 5 minutes</option>
+                <option value="600">Every 10 minutes</option>
+                <option value="900">Every 15 minutes</option>
+                <option value="1800">Every 30 minutes</option>
+                <option value="3600">Every hour</option>
+            </select>
+        </div>
+        
+        <div class="homey-form-group">
+            <label class="homey-form-checkbox">
+                <input type="checkbox" id="energy_tracking" />
+                <span class="homey-form-checkbox-label">Enable Energy Tracking</span>
+            </label>
+        </div>
+    </fieldset>
+
+    <button class="homey-button-primary" onclick="saveSettings()">
+        Save Changes
+    </button>
+</div>
+
+<script>
+    Homey.emit('log', 'Settings page loaded');
+    
+    // Load current settings
+    Homey.get('device_name', function(err, name) {
+        if (!err && name) {
+            document.getElementById('device_name').value = name;
+        }
+    });
+    
+    Homey.get('update_interval', function(err, interval) {
+        if (!err && interval) {
+            document.getElementById('update_interval').value = interval;
+        }
+    });
+    
+    Homey.get('energy_tracking', function(err, enabled) {
+        if (!err) {
+            document.getElementById('energy_tracking').checked = enabled;
+        }
+    });
+    
+    async function saveSettings() {
+        const settings = {
+            device_name: document.getElementById('device_name').value,
+            update_interval: document.getElementById('update_interval').value,
+            energy_tracking: document.getElementById('energy_tracking').checked
+        };
+        
+        try {
+            await Homey.set('device_name', settings.device_name);
+            await Homey.set('update_interval', settings.update_interval);
+            await Homey.set('energy_tracking', settings.energy_tracking);
+            
+            Homey.alert('Settings saved successfully');
+            
+            // Notify the device of settings changes
+            await Homey.emit('settings_changed', settings);
+        } catch (error) {
+            Homey.emit('log', 'Error saving settings:', error);
+            Homey.alert(error.message || 'Failed to save settings. Please try again.');
+        }
+    }
+</script> 

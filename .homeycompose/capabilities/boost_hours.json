@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Boost · hours",
+    "da": "Boost · timer"
+  },
+  "desc": {
+    "en": "Boost duration or remaining time — hours (0–23).",
+    "da": "Boost-varighed eller resttid — timer (0–23)."
+  },
+  "units": {
+    "en": "h",
+    "da": "t"
+  },
+  "decimals": 0,
+  "min": 0,
+  "max": 23,
+  "step": 1,
+  "getable": true,
+  "setable": true,
+  "uiComponent": "slider",
+  "insights": false
+}

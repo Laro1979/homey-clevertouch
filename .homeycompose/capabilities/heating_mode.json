@@ -1,0 +1,59 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Mode",
+    "da": "Tilstand"
+  },
+  "desc": {
+    "en": "The current heating mode",
+    "da": "Den aktuelle varmetilstand"
+  },
+  "values": [
+    {
+      "id": "comfort",
+      "title": {
+        "en": "Comfort",
+        "da": "Komfort"
+      }
+    },
+    {
+      "id": "eco",
+      "title": {
+        "en": "Eco",
+        "da": "Økonomi"
+      }
+    },
+    {
+      "id": "off",
+      "title": {
+        "en": "Off",
+        "da": "Slukket"
+      }
+    },
+    {
+      "id": "frost",
+      "title": {
+        "en": "Frost Protection",
+        "da": "Frostbeskyttelse"
+      }
+    },
+    {
+      "id": "boost",
+      "title": {
+        "en": "Boost",
+        "da": "Boost"
+      }
+    },
+    {
+      "id": "program",
+      "title": {
+        "en": "Program",
+        "da": "Program"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "insights": true
+} 

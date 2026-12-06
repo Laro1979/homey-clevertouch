@@ -1,0 +1,223 @@
+{
+  "triggers": [
+    {
+      "id": "heating_mode_changed",
+      "title": {
+        "en": "The mode changed",
+        "da": "Tilstanden ændrede sig"
+      },
+      "hint": {
+        "en": "Detected when the status is polled (about every minute), also for changes made in the CleverTouch app or on the radiator.",
+        "da": "Opdages, når status hentes (cirka hvert minut), også ved ændringer i CleverTouch-appen eller på radiatoren."
+      },
+      "tokens": [
+        {
+          "name": "mode",
+          "type": "string",
+          "title": {
+            "en": "Mode",
+            "da": "Tilstand"
+          },
+          "example": {
+            "en": "Comfort",
+            "da": "Komfort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "heating_mode_changed_to",
+      "title": {
+        "en": "The mode changed to…",
+        "da": "Tilstanden ændrede sig til…"
+      },
+      "titleFormatted": {
+        "en": "The mode changed to [[mode]]",
+        "da": "Tilstanden ændrede sig til [[mode]]"
+      },
+      "hint": {
+        "en": "Detected when the status is polled (about every minute).",
+        "da": "Opdages, når status hentes (cirka hvert minut)."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "title": {
+            "en": "Mode",
+            "da": "Tilstand"
+          },
+          "values": [
+            { "id": "comfort", "label": { "en": "Comfort", "da": "Komfort" } },
+            { "id": "eco", "label": { "en": "Eco", "da": "Økonomi" } },
+            { "id": "frost", "label": { "en": "Frost Protection", "da": "Frostbeskyttelse" } },
+            { "id": "program", "label": { "en": "Program", "da": "Program" } },
+            { "id": "boost", "label": { "en": "Boost", "da": "Boost" } },
+            { "id": "off", "label": { "en": "Off", "da": "Slukket" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boost_started",
+      "title": {
+        "en": "Boost started",
+        "da": "Boost startede"
+      },
+      "tokens": [
+        {
+          "name": "remaining_minutes",
+          "type": "number",
+          "title": {
+            "en": "Remaining minutes",
+            "da": "Resterende minutter"
+          },
+          "example": 60
+        }
+      ]
+    },
+    {
+      "id": "boost_ended",
+      "title": {
+        "en": "Boost ended",
+        "da": "Boost sluttede"
+      }
+    },
+    {
+      "id": "heating_started",
+      "title": {
+        "en": "Started heating",
+        "da": "Begyndte at varme op"
+      }
+    },
+    {
+      "id": "heating_stopped",
+      "title": {
+        "en": "Stopped heating",
+        "da": "Holdt op med at varme op"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "heating_mode_is",
+      "title": {
+        "en": "The mode is !{{|not}}…",
+        "da": "Tilstanden er !{{|ikke}}…"
+      },
+      "titleFormatted": {
+        "en": "The mode is !{{|not}} [[mode]]",
+        "da": "Tilstanden er !{{|ikke}} [[mode]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "title": {
+            "en": "Mode",
+            "da": "Tilstand"
+          },
+          "values": [
+            { "id": "comfort", "label": { "en": "Comfort", "da": "Komfort" } },
+            { "id": "eco", "label": { "en": "Eco", "da": "Økonomi" } },
+            { "id": "frost", "label": { "en": "Frost Protection", "da": "Frostbeskyttelse" } },
+            { "id": "program", "label": { "en": "Program", "da": "Program" } },
+            { "id": "boost", "label": { "en": "Boost", "da": "Boost" } },
+            { "id": "off", "label": { "en": "Off", "da": "Slukket" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boost_is_active",
+      "title": {
+        "en": "Boost is !{{active|not active}}",
+        "da": "Boost er !{{aktivt|ikke aktivt}}"
+      }
+    },
+    {
+      "id": "is_heating",
+      "title": {
+        "en": "Is !{{|not}} heating",
+        "da": "Varmer !{{|ikke}} op"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_heating_mode",
+      "title": {
+        "en": "Set mode to…",
+        "da": "Sæt tilstand til…"
+      },
+      "titleFormatted": {
+        "en": "Set mode to [[mode]]",
+        "da": "Sæt tilstand til [[mode]]"
+      },
+      "hint": {
+        "en": "Use \"Start boost\" to start a boost.",
+        "da": "Brug \"Start boost\" for at starte et boost."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "title": {
+            "en": "Mode",
+            "da": "Tilstand"
+          },
+          "values": [
+            { "id": "comfort", "label": { "en": "Comfort", "da": "Komfort" } },
+            { "id": "eco", "label": { "en": "Eco", "da": "Økonomi" } },
+            { "id": "frost", "label": { "en": "Frost Protection", "da": "Frostbeskyttelse" } },
+            { "id": "program", "label": { "en": "Program", "da": "Program" } },
+            { "id": "off", "label": { "en": "Off", "da": "Slukket" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start_boost",
+      "title": {
+        "en": "Start boost for… hours",
+        "da": "Start boost i… timer"
+      },
+      "titleFormatted": {
+        "en": "Start boost for [[hours]] hours",
+        "da": "Start boost i [[hours]] timer"
+      },
+      "hint": {
+        "en": "0.25 to 1055.75 hours in steps of 0.25 (max. 43 days, 23 hours and 59 minutes, as in CleverTouch).",
+        "da": "0,25 til 1055,75 timer i trin af 0,25 (maks. 43 dage, 23 timer og 59 minutter, som i CleverTouch)."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "hours",
+          "title": {
+            "en": "Hours",
+            "da": "Timer"
+          },
+          "placeholder": {
+            "en": "1.5",
+            "da": "1,5"
+          },
+          "min": 0.25,
+          "max": 1055.75,
+          "step": 0.25
+        }
+      ]
+    },
+    {
+      "id": "stop_boost",
+      "title": {
+        "en": "Stop boost",
+        "da": "Stop boost"
+      },
+      "hint": {
+        "en": "Returns to the mode from before a boost started from Homey, otherwise Comfort. Does nothing if no boost is active.",
+        "da": "Vender tilbage til tilstanden fra før et boost startet fra Homey, ellers Komfort. Gør intet, hvis der ikke er boost."
+      }
+    }
+  ]
+}

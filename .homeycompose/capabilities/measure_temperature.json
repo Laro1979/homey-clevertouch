@@ -1,0 +1,23 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Temperature",
+    "da": "Temperatur"
+  },
+  "units": {
+    "en": "°C",
+    "da": "°C"
+  },
+  "insights": true,
+  "desc": {
+    "en": "Current temperature",
+    "da": "Aktuel temperatur"
+  },
+  "chartType": "stepLine",
+  "decimals": 1,
+  "min": 0,
+  "max": 40,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+} 

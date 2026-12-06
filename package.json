@@ -1,0 +1,15 @@
+{
+  "name": "eu.lvi.e3",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "build": "homey app build",
+    "deploy": "homey app deploy"
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.4"
+  }
+}

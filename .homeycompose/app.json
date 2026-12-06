@@ -1,0 +1,82 @@
+{
+  "id": "eu.lvi.e3",
+  "version": "1.0.0",
+  "compatibility": ">=5.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "CleverTouch",
+    "da": "CleverTouch"
+  },
+  "description": {
+    "en": "Comfortable warmth, room by room",
+    "da": "Behagelig varme, rum for rum"
+  },
+  "category": [
+    "climate"
+  ],
+  "brandColor": "#C4342E",
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Laro1979",
+    "email": "homey.clevertouch@gmail.com"
+  },
+  "support": "mailto:homey.clevertouch@gmail.com",
+  "homepage": "https://github.com/Laro1979/homey-clevertouch",
+  "bugs": {
+    "url": "https://github.com/Laro1979/homey-clevertouch/issues"
+  },
+  "source": "https://github.com/Laro1979/homey-clevertouch",
+  "capabilitiesOptions": {
+    "target_temperature": {
+      "min": 4,
+      "max": 30,
+      "step": 0.5,
+      "title": {
+        "en": "Target Temperature",
+        "da": "Ønsket temperatur"
+      },
+      "units": {
+        "en": "°C",
+        "da": "°C"
+      }
+    },
+    "boost_days": {
+      "min": 0,
+      "max": 43,
+      "step": 1,
+      "valueInCenter": true,
+      "title": {
+        "en": "Boost · days",
+        "da": "Boost · dage"
+      }
+    },
+    "boost_hours": {
+      "min": 0,
+      "max": 23,
+      "step": 1,
+      "valueInCenter": true,
+      "title": {
+        "en": "Boost · hours",
+        "da": "Boost · timer"
+      }
+    },
+    "boost_minutes": {
+      "min": 0,
+      "max": 59,
+      "step": 1,
+      "valueInCenter": true,
+      "title": {
+        "en": "Boost · minutes",
+        "da": "Boost · minutter"
+      }
+    }
+  }
+}

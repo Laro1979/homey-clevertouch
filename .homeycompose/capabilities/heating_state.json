@@ -1,0 +1,15 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Heating",
+    "da": "Opvarmning"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "desc": {
+    "en": "True when LVI reports the heating element active, or during boost with time left. Homey’s orange tile uses its own rules (target vs room etc.).",
+    "da": "Ja når LVI melder aktiv varme (heating_up), eller under boost med resttid. Den orange baggrund i Homey følger termostatens egen logik (fx mål vs rum), ikke kun dette felt."
+  },
+  "uiComponent": "sensor"
+} 

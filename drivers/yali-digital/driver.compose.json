@@ -1,0 +1,94 @@
+{
+    "name": {
+      "en": "Yali Digital",
+      "da": "Yali Digital"
+    },
+    "class": "thermostat",
+    "capabilities": [
+      "onoff",
+      "measure_temperature",
+      "target_temperature",
+      "heating_mode",
+      "heating_state",
+      "boost_days",
+      "boost_hours",
+      "boost_minutes",
+      "boost_remaining"
+    ],
+    "capabilitiesOptions": {
+      "target_temperature": {
+        "min": 4,
+        "max": 30,
+        "step": 0.5,
+        "title": {
+          "en": "Target Temperature",
+          "da": "Ønsket temperatur"
+        },
+        "units": {
+          "en": "°C",
+          "da": "°C"
+        }
+      },
+      "thermostat_mode": {
+        "title": {
+          "en": "Mode",
+          "da": "Tilstand"
+        }
+      }
+    },
+    "platforms": ["local"],
+    "connectivity": ["cloud"],
+    "images": {
+      "small": "/drivers/yali-digital/assets/images/small.png",
+      "large": "/drivers/yali-digital/assets/images/large.png",
+      "xlarge": "/drivers/yali-digital/assets/images/xlarge.png"
+    },
+    "pair": [
+      {
+        "id": "login_credentials",
+        "template": "login_credentials",
+        "navigation": {
+          "next": "list_devices"
+        },
+        "options": {
+          "title": {
+            "en": "Enter your E3 credentials",
+            "da": "Indtast dine E3 legitimationsoplysninger"
+          },
+          "usernameLabel": {
+            "en": "E-mail",
+            "da": "E-mail"
+          },
+          "passwordLabel": {
+            "en": "Password",
+            "da": "Adgangskode"
+          },
+          "usernamePlaceholder": {
+            "en": "E-mail",
+            "da": "E-mail"
+          },
+          "passwordPlaceholder": {
+            "en": "Password",
+            "da": "Adgangskode"
+          }
+        }
+      },
+      {
+        "id": "list_devices",
+        "template": "list_devices",
+        "navigation": {
+          "next": "add_devices"
+        },
+        "options": {
+          "title": {
+            "en": "Select your Yali Digital devices",
+            "da": "Vælg dine Yali Digital enheder"
+          }
+        }
+      },
+      {
+        "id": "add_devices",
+        "template": "add_devices"
+      }
+    ]
+  }

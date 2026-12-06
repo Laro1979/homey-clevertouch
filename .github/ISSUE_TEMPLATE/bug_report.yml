@@ -1,0 +1,34 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Do not post your CleverTouch e-mail address, password, home address or other personal details.**
+  - type: input
+    id: homey
+    attributes:
+      label: Homey version
+      placeholder: e.g. Homey Pro (2023), 12.4.0
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App version
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? Include the time if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: controller
+    attributes:
+      label: What did the CleverTouch app and the E3 controller show?
+      description: The E3 controller's screen is the most reliable source.

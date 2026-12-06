@@ -1,0 +1,37 @@
+<div class="homey-form">
+    <h1 class="homey-title" data-i18n="pair.error">Error</h1>
+    
+    <div class="homey-form-group">
+        <div class="error-message" id="error-details">
+            <!-- Error details will be inserted here -->
+        </div>
+    </div>
+
+    <button class="homey-button-primary" onclick="retry()">
+        Try Again
+    </button>
+</div>
+
+<style>
+    .error-message {
+        padding: 1rem;
+        margin: 1rem 0;
+        border: 1px solid #ff0000;
+        border-radius: 8px;
+        background-color: #fff0f0;
+        color: #ff0000;
+    }
+</style>
+
+<script>
+    Homey.emit('log', 'Error template loaded');
+    
+    Homey.on('error', function(error) {
+        const errorContainer = document.getElementById('error-details');
+        errorContainer.textContent = error.message || 'An unexpected error occurred';
+    });
+    
+    function retry() {
+        Homey.showView('start');
+    }
+</script> 

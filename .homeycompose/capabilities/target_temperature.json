@@ -1,0 +1,24 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Target temperature",
+    "da": "Ønsket temperatur"
+  },
+  "units": {
+    "en": "°C",
+    "da": "°C"
+  },
+  "decimals": 1,
+  "min": 4,
+  "max": 30,
+  "step": 0.5,
+  "getable": true,
+  "setable": true,
+  "uiComponent": "thermostat",
+  "insights": true,
+  "desc": {
+    "en": "Target temperature. When the device is off, no setpoint is shown (—).",
+    "da": "Ønsket temperatur. Når enheden er slukket, vises intet setpoint (—), ikke samme tal som rumtemp."
+  },
+  "chartType": "stepLine"
+} 

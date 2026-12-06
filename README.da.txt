@@ -1,0 +1,3 @@
+Få dine LVI Yali Digital-radiatorer ind i Homey, og lad hjemmet bestemme, hvornår der skal varmes. Skru ned, når alle går hjemmefra, start et boost, når du kommer tidligt hjem en kold dag, eller skift til Eco ved sengetid, alt sammen fra dine Flows og sammen med resten af dit smarte hjem. Homey logger ind med din eksisterende CleverTouch-konto og viser hele tiden rumtemperaturen, tilstanden og om hver radiator varmer, også når der ændres noget i CleverTouch-appen eller på E3-styreboksen.
+
+Radiatorerne skal allerede være sat op i CleverTouch-appen, og Homey skal have forbindelse til internettet. Dette er en uofficiel community-app, som ikke er tilknyttet eller godkendt af LVI eller Purmo.

@@ -1,0 +1,3 @@
+Bring your LVI Yali Digital radiators into Homey and let your home decide when to heat. Lower the temperature when everyone leaves, start a boost when you come home early on a cold day, or switch to Eco at bedtime, all from your Flows and together with the rest of your smart home. Homey signs in with your existing CleverTouch account and keeps showing the room temperature, the mode and whether each radiator is heating, also when something is changed in the CleverTouch app or on the E3 controller.
+
+The radiators must already be set up in the CleverTouch app, and Homey needs an internet connection. This is an unofficial community app and is not affiliated with or endorsed by LVI or Purmo.
