@@ -1,6 +1,6 @@
 {
   "id": "eu.lvi.e3",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": ">=5.0.0",
   "sdk": 3,
   "platforms": [
@@ -34,6 +34,7 @@
     "url": "https://github.com/Laro1979/homey-clevertouch/issues"
   },
   "source": "https://github.com/Laro1979/homey-clevertouch",
+  "homeyCommunityTopicId": 163340,
   "capabilitiesOptions": {
     "target_temperature": {
       "min": 4,
