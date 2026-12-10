@@ -3,5 +3,8 @@
     "login_failed": "Login failed. Please check your credentials and try again.",
     "login_required": "Session is missing login. Go back, sign in again, then fetch devices.",
     "failed_list_devices": "Failed to get devices. Please try again."
+  },
+  "device": {
+    "login_required": "Sign in again: add a device with your CleverTouch login (existing devices are kept)."
   }
 }

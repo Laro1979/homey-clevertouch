@@ -3,5 +3,8 @@
     "login_failed": "Login mislykkedes. Kontroller dine legitimationsoplysninger og prøv igen.",
     "login_required": "Session mangler login. Gå tilbage, log ind igen, og prøv derefter at hente enheder.",
     "failed_list_devices": "Kunne ikke hente enheder. Prøv venligst igen."
+  },
+  "device": {
+    "login_required": "Log ind igen: tilføj en enhed med dit CleverTouch-login (eksisterende enheder bevares)."
   }
 }

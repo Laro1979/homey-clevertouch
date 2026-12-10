@@ -249,11 +249,14 @@ class YaliDigitalDevice extends Homey.Device {
             try {
                 await this._ensureSession();
             } catch (err) {
-                this.error('Login ved start fejlede:', err);
+                this.error('Login ved start fejlede:', err && err.message);
+                if (err && err.code === 'NO_ACCOUNT') {
+                    await this.setUnavailable(this.homey.__('device.login_required')).catch(() => {});
+                }
             }
 
             // Fælles læsning for alle radiatorer (A5b): få hvert svar, og læs nu (samles med de andre)
-            this._pollerId = this.getStoreValue('deviceId') || this.getData().id;
+            this._pollerId = this._pollerKey();
             this.homey.app.poller.register(this._pollerId, (response) => this._applySmarthomeResponse(response));
             try {
                 await this.homey.app.poller.refresh();
@@ -265,6 +268,14 @@ class YaliDigitalDevice extends Homey.Device {
             this.error('Failed to initialize device:', error);
             // Don't rethrow - let device initialize anyway
         }
+    }
+
+    /**
+     * Nøgle i den fælles læsning: Homeys unikke enheds-id (data.id), ikke store.deviceId.
+     * To Homey-enheder for samme radiator må ikke dele nøgle (A7). For parrede enheder er data.id = id_device.
+     */
+    _pollerKey() {
+        return String(this.getData().id);
     }
 
     _stopPolling() {
@@ -561,6 +572,11 @@ class YaliDigitalDevice extends Homey.Device {
 
             if (!device) {
                 throw new Error('Device not found in response (hverken data.devices eller zones)');
+            }
+
+            // Fx efter "Log ind igen" (manglende konto): læsningen virker igen
+            if (!this.getAvailable()) {
+                await this.setAvailable().catch(() => {});
             }
 
             this.log('Device data:', logSafe.deviceSummary(device));

@@ -24,3 +24,10 @@ fotos-original/
 # Offentlige filer og eksport-script (A8) – ikke en del af app-pakken
 public/
 .public-export-deny
+
+# Hemmeligheder og projektfiler (A7) – eksplicit, selvom nogle allerede udelades
+.env
+.env.*
+docs/
+PROJECT.md
+CLAUDE.md

@@ -70,10 +70,9 @@ class YaliDigitalDriver extends Homey.Driver {
                         data: {
                             id: device.id_device
                         },
+                        // Kun enheds-id: kontoen ligger kun i app-indstillingerne (A3, A7)
                         store: {
-                            deviceId: device.id_device,
-                            email: effEmail,
-                            password: effPassword
+                            deviceId: device.id_device
                         }
                     };
                 });
